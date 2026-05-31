@@ -73,6 +73,8 @@ PORT=8080
 WEBHOOK_PATH=/webhooks/gitlab
 MAX_BODY_BYTES=1048576
 RELAY_CONFIG_FILE=/etc/gitlab-relay/config.json
+GITLAB_RELAY_UID=1001
+GITLAB_RELAY_GID=1001
 ```
 
 For a single project, you can use flat environment variables instead of JSON:
@@ -109,6 +111,29 @@ docker build -t gitlab-relay .
 docker run --rm -p 8080:8080 \
   -e RELAY_CONFIG_JSON="$RELAY_CONFIG_JSON" \
   gitlab-relay
+```
+
+## Deploy
+
+The repository includes a small compose deployment for hosts that already run an
+external `edge-proxy` Docker network:
+
+```bash
+mkdir -p /opt/gitlab-relay/src /opt/gitlab-relay/config
+tar --exclude='.git' -czf - . | tar -xzf - -C /opt/gitlab-relay/src
+$EDITOR /opt/gitlab-relay/config/config.json
+bash /opt/gitlab-relay/src/scripts/deploy.sh
+```
+
+GitHub Actions deploys on pushes to `main` when these repository secrets are
+configured:
+
+```text
+OVH_SSH_HOST
+OVH_SSH_USER
+OVH_SSH_PORT
+OVH_SSH_PRIVATE_KEY
+OVH_SSH_KNOWN_HOSTS
 ```
 
 ## GitLab Project Setup

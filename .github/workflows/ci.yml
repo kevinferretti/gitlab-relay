@@ -20,3 +20,31 @@ jobs:
       - run: npm run check
       - run: docker build -t gitlab-relay .
 
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.OVH_SSH_PRIVATE_KEY }}" > ~/.ssh/ovh_deploy_key
+          chmod 600 ~/.ssh/ovh_deploy_key
+          printf '%s\n' "${{ secrets.OVH_SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host relay-ovh
+            HostName ${{ secrets.OVH_SSH_HOST }}
+            User ${{ secrets.OVH_SSH_USER }}
+            Port ${{ secrets.OVH_SSH_PORT }}
+            IdentityFile ~/.ssh/ovh_deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+      - name: Upload source
+        run: |
+          ssh relay-ovh 'mkdir -p /opt/gitlab-relay/src'
+          tar --exclude='.git' -czf - . | ssh relay-ovh 'tar -xzf - -C /opt/gitlab-relay/src'
+      - name: Deploy
+        run: ssh relay-ovh 'bash /opt/gitlab-relay/src/scripts/deploy.sh'

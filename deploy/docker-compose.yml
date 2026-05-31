@@ -1,0 +1,26 @@
+name: gitlab-relay
+
+services:
+  app:
+    container_name: gitlab-relay-app
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    user: "${GITLAB_RELAY_UID:-1001}:${GITLAB_RELAY_GID:-1001}"
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      WEBHOOK_PATH: "${WEBHOOK_PATH:-/webhooks/gitlab}"
+      RELAY_CONFIG_FILE: "/run/secrets/relay_config"
+    secrets:
+      - relay_config
+    networks:
+      - edge-proxy
+
+secrets:
+  relay_config:
+    file: "${GITLAB_RELAY_CONFIG_FILE:-/opt/gitlab-relay/config/config.json}"
+
+networks:
+  edge-proxy:
+    external: true
