@@ -1,0 +1,17 @@
+{
+  "name": "gitlab-relay",
+  "version": "0.1.0",
+  "description": "Project-agnostic GitLab webhook relay for triggering Codex issue-worker pipelines when a ready label is added.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "check": "node --check src/*.js && node --check test/*.js"
+  }
+}
+

@@ -1,0 +1,17 @@
+{
+  "projects": [
+    {
+      "projectId": "869",
+      "projectPath": "kevinferretti/shipshape",
+      "gitlabBaseUrl": "https://labs.gauntletai.com",
+      "triggerProjectId": "869",
+      "triggerToken": "glptt-project-pipeline-trigger-token",
+      "webhookSecret": "project-webhook-secret-token",
+      "ref": "main",
+      "readyLabel": "codex:ready",
+      "variables": {
+        "CODEX_ISSUE_TARGET_BRANCH": "main"
+      }
+    }
+  ]
+}
