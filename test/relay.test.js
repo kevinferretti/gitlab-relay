@@ -42,6 +42,7 @@ test('triggers when codex ready label is newly added', async () => {
   assert.equal(calls[0].project.triggerProjectId, '869')
   assert.deepEqual(calls[0].variables, {
     WORKFLOW: 'codex_issue',
+    CODEX_AUTH_POOL_RUNNER_ENABLED: 'true',
     CODEX_ISSUE_WORKER_ENABLED: 'true',
     CODEX_ISSUE_IID: '2',
     CODEX_ISSUE_READY_LABEL: 'codex:ready',
@@ -56,6 +57,7 @@ test('core pipeline variables cannot be overridden by project variables', async 
       {
         ...config.projects[0],
         variables: {
+          CODEX_AUTH_POOL_RUNNER_ENABLED: 'false',
           WORKFLOW: 'other',
           CODEX_ISSUE_IID: '999'
         }
@@ -77,6 +79,7 @@ test('core pipeline variables cannot be overridden by project variables', async 
   })
 
   assert.equal(calls[0].variables.WORKFLOW, 'codex_issue')
+  assert.equal(calls[0].variables.CODEX_AUTH_POOL_RUNNER_ENABLED, 'true')
   assert.equal(calls[0].variables.CODEX_ISSUE_IID, '2')
 })
 
