@@ -59,6 +59,7 @@ The relay always sends these pipeline variables:
 
 ```text
 WORKFLOW=codex_issue
+CODEX_AUTH_POOL_RUNNER_ENABLED=true
 CODEX_ISSUE_WORKER_ENABLED=true
 CODEX_ISSUE_IID=<issue iid>
 CODEX_ISSUE_READY_LABEL=<ready label>
@@ -151,7 +152,7 @@ In every GitLab project that should use the relay:
 4. Ensure the repo's `codex_issue_worker` job can run for trigger pipelines:
 
    ```yaml
-   - if: '$WORKFLOW == "codex_issue" && $CODEX_ISSUE_WORKER_ENABLED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "trigger"'
+   - if: '$CODEX_AUTH_POOL_RUNNER_ENABLED == "true" && $WORKFLOW == "codex_issue" && $CODEX_ISSUE_WORKER_ENABLED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "trigger"'
      when: on_success
    ```
 

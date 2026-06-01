@@ -36,6 +36,7 @@ export async function processGitLabWebhook({ payload, token, config, triggerPipe
   const variables = {
     ...project.variables,
     WORKFLOW: 'codex_issue',
+    CODEX_AUTH_POOL_RUNNER_ENABLED: 'true',
     CODEX_ISSUE_WORKER_ENABLED: 'true',
     CODEX_ISSUE_IID: issue.iid,
     CODEX_ISSUE_READY_LABEL: project.readyLabel
