@@ -1,0 +1,4 @@
+gitlab-relay.demos.kevinferretti.com {
+	encode zstd gzip
+	reverse_proxy gitlab-relay-app:8080
+}

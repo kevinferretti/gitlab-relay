@@ -126,6 +126,20 @@ $EDITOR /opt/gitlab-relay/config/config.json
 bash /opt/gitlab-relay/src/scripts/deploy.sh
 ```
 
+The deploy script also installs an idempotent Caddy site block when
+`/opt/edge-proxy/Caddyfile` exists:
+
+```caddyfile
+gitlab-relay.demos.kevinferretti.com {
+	encode zstd gzip
+	reverse_proxy gitlab-relay-app:8080
+}
+```
+
+Override the defaults with `GITLAB_RELAY_HOSTNAME`,
+`GITLAB_RELAY_UPSTREAM`, `GITLAB_RELAY_CADDYFILE`, or set
+`GITLAB_RELAY_CONFIGURE_CADDY=false` if the edge route is managed elsewhere.
+
 GitHub Actions deploys on pushes to `main` when these repository secrets are
 configured:
 
